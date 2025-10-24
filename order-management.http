@@ -1,0 +1,45 @@
+### IntelliJ / HTTP client
+POST http://localhost:8080/customer
+Content-Type: application/json
+
+{
+  "name": "Amelia Hart",
+  "email": "amelia.hart@example.com",
+  "address": "742 Evergreen Terrace, Springfield, IL 62704",
+  "phone": "+1-312-555-0147"
+}
+
+### IntelliJ / HTTP client
+GET http://localhost:8080/customer/8997263129198068930/orders
+Content-Type: application/json
+
+
+### IntelliJ / HTTP client
+POST http://localhost:8080/customer/8997263129198068930/orders
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "productName": "Wireless Mouse",
+      "quantity": 2,
+      "price": 25.99
+    },
+    {
+      "productName": "USB-C Cable",
+      "quantity": 1,
+      "price": 9.5
+    }
+  ]
+}
+
+### IntelliJ / HTTP client
+GET http://localhost:8080/customer/8997263129198068930/orders/6296153170340776548
+Content-Type: application/json
+
+
+### IntelliJ / HTTP client
+POST http://localhost:8080/customer/-1736246406221040516/orders/2696324836115343004/cancel
+Content-Type: application/json
+
+
