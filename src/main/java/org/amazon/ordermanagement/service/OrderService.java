@@ -1,9 +1,9 @@
 package org.amazon.ordermanagement.service;
 
-import org.amazon.ordermanagement.domain.Customer;
 import org.amazon.ordermanagement.domain.Order;
 import org.amazon.ordermanagement.domain.OrderItem;
 import org.amazon.ordermanagement.domain.OrderStatus;
+import org.amazon.ordermanagement.service.exception.OperationNotSupportedException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -44,11 +44,17 @@ public class OrderService {
 
   public Order cancel(Order order) {
       Order existingOrder = orderRepository.get(order);
-      Order updatedOrder = existingOrder.toBuilder()
-              .status(OrderStatus.CANCELLED)
-              .updatedAt(LocalDateTime.now())
-              .build();
-      orderRepository.update(updatedOrder);
+      if(order.status() == OrderStatus.PENDING) {
+        Order updatedOrder = existingOrder.toBuilder()
+                .status(OrderStatus.CANCELLED)
+                .updatedAt(LocalDateTime.now())
+                .build();
+        orderRepository.update(updatedOrder);
+      }
+      else{
+          throw new OperationNotSupportedException("Only PENDING orders can be cancelled");
+      }
+
       return orderRepository.get(order);
   }
 }
